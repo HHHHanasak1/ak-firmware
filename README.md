@@ -6,26 +6,31 @@ decrypted into the **standard Android A/B OTA zip** (`payload.bin` + `META-INF`,
 非官方的 Astell&Kern 播放器固件存档：从官方更新服务器拉取，解密成**标准 Android A/B OTA 包**（原厂签名不变）。
 
 A GitHub Action checks the server every day. The server only offers the newest build of each
-model, so every new build is published here as soon as it appears; releases are named by date.
+model, so every new build is published here as soon as it appears. One release per model and
+build: tag `sp3000-1533`, title `SP3000 1.53 (1533)`. Older builds that are no longer on the
+server are added by hand (`ak_fw.py publish`) after their OTA signature has been checked against the
+signing certificate of the official packages (`certs/`).
 
-服务器每个型号只提供最新版本，Action 每天检查一次，发现新版本就发布到 Release（按日期命名）。
+服务器每个型号只提供最新版本，Action 每天检查一次，有新版本就发布。每个型号的每个版本一个
+Release（tag `sp3000-1533`，标题 `SP3000 1.53 (1533)`）。服务器上已经没有的旧版本手动补充，
+上传前都会用官方包的签名证书校验 OTA 签名。
 
 ## Models / 型号
 
 <!-- table:start -->
-| Model | Latest archived | Release |
+| Model | Latest | Archived builds |
 |---|---|---|
-| SP3000 | SP3000.USR.1533 | [20261206](../../releases/tag/20261206) |
-| SP3000T | SP3000T.USR.1263 | [20261206-2](../../releases/tag/20261206-2) |
-| SP3000M | SP3000M.USR.1312 | [20261206-2](../../releases/tag/20261206-2) |
-| SP4000 | SP4000.USR.1063 | [20261206-2](../../releases/tag/20261206-2) |
-| SP4000T | SP4000T.USR.1103 | [20261206-2](../../releases/tag/20261206-2) |
-| SE300 | SE300.USR.1260 | [20261206-2](../../releases/tag/20261206-2) |
-| KANN_ULTRA | KANN_ULTRA.USR.1510 | [20261206-2](../../releases/tag/20261206-2) |
-| PD5 | PD5.USR.1005 | [20261206-2](../../releases/tag/20261206-2) |
-| PD10 | PD10.USR.1031 | [20261206-2](../../releases/tag/20261206-2) |
-| PD20 | PD20.USR.1022 | [20261206-2](../../releases/tag/20261206-2) |
-| PS10 | PS10.USR.0820 | [20261206-2](../../releases/tag/20261206-2) |
+| SP3000 | - | - |
+| SP3000T | - | - |
+| SP3000M | - | - |
+| SP4000 | - | - |
+| SP4000T | - | - |
+| SE300 | - | - |
+| KANN ULTRA | - | - |
+| PD5 | - | - |
+| PD10 | - | - |
+| PD20 | - | - |
+| PS10 | - | - |
 <!-- table:end -->
 
 Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000 / SP4000T, SE300,
@@ -46,6 +51,8 @@ python ak_fw.py list                         # current build of every model on t
 python ak_fw.py get sp3000 --out fw          # download + decrypt -> fw/sp3000_<build>/SP3000_<ver>_<build>.zip
 python ak_fw.py get sp3000 --extract         # also dump payload.bin (needs payload-dumper on PATH)
 python ak_fw.py decrypt update.hex           # an update.hex you already have
+python ak_fw.py verify some.zip              # OTA signature check against certs/
+python ak_fw.py publish sp3000 1.42.hex 1.36.zip   # add old builds (needs gh, push access)
 ```
 
 ### Format
