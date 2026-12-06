@@ -20,17 +20,17 @@ Release（tag `sp3000-1533`，标题 `SP3000 1.53 (1533)`）。服务器上已�
 <!-- table:start -->
 | Model | Latest | Archived builds |
 |---|---|---|
-| SP3000 | - | - |
-| SP3000T | - | - |
-| SP3000M | - | - |
-| SP4000 | - | - |
-| SP4000T | - | - |
-| SE300 | - | - |
-| KANN ULTRA | - | - |
-| PD5 | - | - |
-| PD10 | - | - |
-| PD20 | - | - |
-| PS10 | - | - |
+| SP3000 | 1.53 | [1.53](../../releases/tag/sp3000-1533) |
+| SP3000T | 1.26 | [1.26](../../releases/tag/sp3000t-1263) |
+| SP3000M | 1.31 | [1.31](../../releases/tag/sp3000m-1312) |
+| SP4000 | 1.06 | [1.06](../../releases/tag/sp4000-1063) |
+| SP4000T | 1.10 | [1.10](../../releases/tag/sp4000t-1103) |
+| SE300 | 1.26 | [1.26](../../releases/tag/se300-1260) |
+| KANN ULTRA | 1.51 | [1.51](../../releases/tag/kann_ultra-1510) |
+| PD5 | 1.00 | [1.00](../../releases/tag/pd5-1005) |
+| PD10 | 1.03 | [1.03](../../releases/tag/pd10-1031) |
+| PD20 | 1.02 | [1.02](../../releases/tag/pd20-1022) |
+| PS10 | 0.82 | [0.82](../../releases/tag/ps10-0820) |
 <!-- table:end -->
 
 Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000 / SP4000T, SE300,
