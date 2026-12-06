@@ -21,10 +21,10 @@ Release（tag `sp3000-1.53`，标题 `SP3000 1.53 (1533)`，括号内为内部�
 <!-- table:start -->
 | Model | Latest | Archived builds |
 |---|---|---|
-| SP3000 | 1.53 | [1.53](../../releases/tag/sp3000-1.53) |
+| SP3000 | 1.53 | [1.53](../../releases/tag/sp3000-1.53), [1.52](../../releases/tag/sp3000-1.52), [1.42](../../releases/tag/sp3000-1.42), [1.36](../../releases/tag/sp3000-1.36) |
 | SP3000T | 1.26 | [1.26](../../releases/tag/sp3000t-1.26) |
 | SP3000M | 1.31 | [1.31](../../releases/tag/sp3000m-1.31) |
-| SP4000 | 1.06 | [1.06](../../releases/tag/sp4000-1.06) |
+| SP4000 | 1.06 | [1.06](../../releases/tag/sp4000-1.06), [1.00](../../releases/tag/sp4000-1.00) |
 | SP4000T | 1.10 | [1.10](../../releases/tag/sp4000t-1.10) |
 | SE300 | 1.26 | [1.26](../../releases/tag/se300-1.26) |
 | KANN ULTRA | 1.51 | [1.51](../../releases/tag/kann_ultra-1.51) |

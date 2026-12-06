@@ -91,6 +91,45 @@
       }
     },
     "sp3000": {
+      "1360": {
+        "asset": "SP3000_1.36_1360.zip",
+        "build": "1360",
+        "cert": "a40da80a59d170ca",
+        "model": "sp3000",
+        "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1360:user/test-keys",
+        "project": "",
+        "release": "sp3000-1.36",
+        "sha256": "5be70bb186dc10b3d7857118df3491c9a9963d32b1e0499d41a020e6dad9167a",
+        "size": 618813396,
+        "source": "manual",
+        "version": "SP3000.USR.1360"
+      },
+      "1420": {
+        "asset": "SP3000_1.42_1420.zip",
+        "build": "1420",
+        "cert": "a40da80a59d170ca",
+        "model": "sp3000",
+        "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1420:user/release-keys",
+        "project": "",
+        "release": "sp3000-1.42",
+        "sha256": "fc5c47f1c8b1372770a96c96fad383292e326b1b9c750db8b1c0788ff3c51c48",
+        "size": 681548451,
+        "source": "manual",
+        "version": "SP3000.USR.1420"
+      },
+      "1520": {
+        "asset": "SP3000_1.52_1520.zip",
+        "build": "1520",
+        "cert": "a40da80a59d170ca",
+        "model": "sp3000",
+        "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1520:user/release-keys",
+        "project": "",
+        "release": "sp3000-1.52",
+        "sha256": "ed2c93c418786a36d4dee687fdd482920afe98f37e5132a1e11566fa7246effa",
+        "size": 776454338,
+        "source": "manual",
+        "version": "SP3000.USR.1520"
+      },
       "1533": {
         "asset": "SP3000_1.53_1533.zip",
         "build": "1533",
@@ -136,6 +175,19 @@
       }
     },
     "sp4000": {
+      "1000": {
+        "asset": "SP4000_1.00_1000.zip",
+        "build": "1000",
+        "cert": "a40da80a59d170ca",
+        "model": "sp4000",
+        "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1000:user/release-keys",
+        "project": "",
+        "release": "sp4000-1.00",
+        "sha256": "253b201db364ba0a2986029c47ceb7902f0c2488ef54c02398a0083d98e254a3",
+        "size": 844989102,
+        "source": "manual",
+        "version": "SP4000.USR.1000"
+      },
       "1063": {
         "asset": "SP4000_1.06_1063.zip",
         "build": "1063",
