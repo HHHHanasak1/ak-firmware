@@ -25,8 +25,8 @@ model, so every new build is published here as soon as it appears; releases are 
 | PS10 | - | - |
 <!-- table:end -->
 
-Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000, SE300, KANN ULTRA,
-PD10, PS10). `ak_fw.py get <model>` also works for most other models on the server.
+Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000 / SP4000T, SE300,
+KANN ULTRA, PD5 / PD10 / PD20, PS10). `ak_fw.py get <model>` also works for most other models on the server.
 
 收录 SP3000 这一代及之后的机型；其他型号也可以用 `ak_fw.py get <型号>` 在本地拉取。
 

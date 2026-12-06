@@ -35,7 +35,8 @@ CHUNK = 0x4000
 # model on the server -> ro.boot.project_name used for the key (checked against the live packages)
 MODELS = {
     "sp3000": "sp3000", "sp3000t": "sp3000r", "sp3000m": "sp3000m", "sp4000": "sp4000",
-    "se300": "se300b", "kann_ultra": "kann_ultra", "pd10": "ps10", "ps10": "ps10",
+    "sp4000t": "sp4000t", "se300": "se300b", "kann_ultra": "kann_ultra",
+    "pd5": "pd5", "pd10": "ps10", "pd20": "pd20", "ps10": "ps10",
 }
 
 
