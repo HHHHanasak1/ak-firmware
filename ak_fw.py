@@ -279,8 +279,16 @@ def pretty_build(b):
     return f"{b[0]}.{b[1:3]}" if len(b) == 4 and b.isdigit() else b
 
 
-def asset_name(model, build):
+def asset_name(model, build, archive=None):
     return f"{model.upper()}_{pretty_build(build)}_{build}.zip"
+
+
+def label(model, build, archive=None):
+    """Official version (1533 -> 1.53) for the tag. The 4th digit of A&K's build number is a rebuild
+    counter; it is added to the tag only when two builds of the same version get archived."""
+    v = pretty_build(build)
+    others = [b for b in (archive or {}) if b != build and pretty_build(b) == v]
+    return f"{v}-{build}" if others else v
 
 
 # ---------------------------------------------------------------- state
@@ -334,7 +342,7 @@ def cmd_get(models, lang, out, do_extract):
 
 
 def gh(*args, capture=False):
-    return subprocess.run(["gh", *args], check=not capture, text=True, capture_output=capture)
+    return subprocess.run(["gh", *args], check=not capture, text=True, encoding="utf-8", capture_output=capture)
 
 
 def today_utc():
@@ -356,7 +364,8 @@ def cmd_ci(state_path, models, workdir):
             st["models"].setdefault(m, st["archive"][m][info["build"]])
             continue
         print(f"::group::{m}: {info['version']}")
-        hexp, zipp = os.path.join(workdir, "update.hex"), os.path.join(workdir, asset_name(m, info["build"]))
+        arch = st["archive"].get(m, {})
+        hexp, zipp = os.path.join(workdir, "update.hex"), os.path.join(workdir, asset_name(m, info["build"], arch))
         try:
             download(info["url_name"], hexp, int(info.get("firmware_size") or 0) or None,
                      info.get("md5_checksum") or None)
@@ -369,7 +378,7 @@ def cmd_ci(state_path, models, workdir):
                 cert = verify_ota(zipp, trust_new_cert(zipp))
             sha = file_hash(zipp, "sha256")
             size = os.path.getsize(zipp)
-            tag = ensure_release(m, info["build"])
+            tag = ensure_release(m, info["build"], arch)
             gh("release", "upload", tag, zipp, "--clobber")
         except Exception as e:                       # keep going with the other models
             print(f"::error::{m}: {e}")
@@ -429,7 +438,7 @@ def cmd_publish(model, files, state_path, project, dry_run):
         if histories.get("en") and f"[{ver}]" not in histories["en"]:
             print(f"  warning: [{ver}] is not in the {model} release history - is the model right?")
         notes = {k: notes_section(v, ver) for k, v in histories.items()}
-        name = asset_name(model, build)
+        name = asset_name(model, build, st["archive"].get(model))
         ready.append((zipp, name, {"model": model, "version": f"{model.upper()}.USR.{build}", "build": build,
                                    "asset": name, "size": os.path.getsize(zipp), "sha256": file_hash(zipp, "sha256"),
                                    "project": used or "", "cert": cert[:16], "source": "manual",
@@ -438,7 +447,7 @@ def cmd_publish(model, files, state_path, project, dry_run):
         print("nothing to publish" if not ready else "dry run, nothing uploaded")
         return
     for zipp, name, row in ready:
-        tag = ensure_release(model, row["build"])
+        tag = ensure_release(model, row["build"], st["archive"].get(model))
         up = os.path.join(work, name)
         if os.path.abspath(zipp) != os.path.abspath(up):
             import shutil
@@ -453,24 +462,24 @@ def cmd_publish(model, files, state_path, project, dry_run):
     print("commit versions.json + README.md")
 
 
-def release_tag(model, build):
-    return f"{model.lower()}-{build}"
+def release_tag(model, build, archive=None):
+    return f"{model.lower()}-{label(model, build, archive)}"
 
 
-def release_title(model, build):
+def release_title(model, build, archive=None):
     return f"{model.upper().replace('_', ' ')} {pretty_build(build)} ({build})"
 
 
-def ensure_release(model, build):
-    """One release per model and build: tag sp3000-1533, title "SP3000 1.53 (1533)"."""
-    tag = release_tag(model, build)
+def ensure_release(model, build, archive=None):
+    """One release per model and version: tag sp3000-1.53, title "SP3000 1.53 (1533)"."""
+    tag = release_tag(model, build, archive)
     if gh("release", "view", tag, capture=True).returncode != 0:
-        gh("release", "create", tag, "--title", release_title(model, build), "--notes", "uploading ...")
+        gh("release", "create", tag, "--title", release_title(model, build, archive), "--notes", "uploading ...")
     return tag
 
 
 def release_body(r, manual=False):
-    out = [f"`{r['asset']}`", "", f"- build: `{r['post_build']}`", f"- SHA-256: `{r['sha256']}`",
+    out = [f"`{r['asset']}`", "", f"- build number: `{r['build']}` (`{r['post_build']}`)", f"- SHA-256: `{r['sha256']}`",
            f"- signing certificate: `{r['cert']}`", ""]
     for lang, title in (("en", "Release notes"), ("cn", "更新说明"), ("ja", "更新内容")):
         if r["notes"].get(lang):

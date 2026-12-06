@@ -7,12 +7,13 @@ decrypted into the **standard Android A/B OTA zip** (`payload.bin` + `META-INF`,
 
 A GitHub Action checks the server every day. The server only offers the newest build of each
 model, so every new build is published here as soon as it appears. One release per model and
-build: tag `sp3000-1533`, title `SP3000 1.53 (1533)`. Older builds that are no longer on the
+version: tag `sp3000-1.53`, title `SP3000 1.53 (1533)`
+(1533 = A&K's internal build number of 1.53). Older builds that are no longer on the
 server are added by hand (`ak_fw.py publish`) after their OTA signature has been checked against the
 signing certificate of the official packages (`certs/`).
 
 服务器每个型号只提供最新版本，Action 每天检查一次，有新版本就发布。每个型号的每个版本一个
-Release（tag `sp3000-1533`，标题 `SP3000 1.53 (1533)`）。服务器上已经没有的旧版本手动补充，
+Release（tag `sp3000-1.53`，标题 `SP3000 1.53 (1533)`，括号内为内部构建号）。服务器上已经没有的旧版本手动补充，
 上传前都会用官方包的签名证书校验 OTA 签名。
 
 ## Models / 型号
@@ -20,17 +21,17 @@ Release（tag `sp3000-1533`，标题 `SP3000 1.53 (1533)`）。服务器上已�
 <!-- table:start -->
 | Model | Latest | Archived builds |
 |---|---|---|
-| SP3000 | 1.53 | [1.53](../../releases/tag/sp3000-1533) |
-| SP3000T | 1.26 | [1.26](../../releases/tag/sp3000t-1263) |
-| SP3000M | 1.31 | [1.31](../../releases/tag/sp3000m-1312) |
-| SP4000 | 1.06 | [1.06](../../releases/tag/sp4000-1063) |
-| SP4000T | 1.10 | [1.10](../../releases/tag/sp4000t-1103) |
-| SE300 | 1.26 | [1.26](../../releases/tag/se300-1260) |
-| KANN ULTRA | 1.51 | [1.51](../../releases/tag/kann_ultra-1510) |
-| PD5 | 1.00 | [1.00](../../releases/tag/pd5-1005) |
-| PD10 | 1.03 | [1.03](../../releases/tag/pd10-1031) |
-| PD20 | 1.02 | [1.02](../../releases/tag/pd20-1022) |
-| PS10 | 0.82 | [0.82](../../releases/tag/ps10-0820) |
+| SP3000 | 1.53 | [1.53](../../releases/tag/sp3000-1.53) |
+| SP3000T | 1.26 | [1.26](../../releases/tag/sp3000t-1.26) |
+| SP3000M | 1.31 | [1.31](../../releases/tag/sp3000m-1.31) |
+| SP4000 | 1.06 | [1.06](../../releases/tag/sp4000-1.06) |
+| SP4000T | 1.10 | [1.10](../../releases/tag/sp4000t-1.10) |
+| SE300 | 1.26 | [1.26](../../releases/tag/se300-1.26) |
+| KANN ULTRA | 1.51 | [1.51](../../releases/tag/kann_ultra-1.51) |
+| PD5 | 1.00 | [1.00](../../releases/tag/pd5-1.00) |
+| PD10 | 1.03 | [1.03](../../releases/tag/pd10-1.03) |
+| PD20 | 1.02 | [1.02](../../releases/tag/pd20-1.02) |
+| PS10 | 0.82 | [0.82](../../releases/tag/ps10-0.82) |
 <!-- table:end -->
 
 Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000 / SP4000T, SE300,
