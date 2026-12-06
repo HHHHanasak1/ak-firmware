@@ -16,13 +16,16 @@ model, so every new build is published here as soon as it appears; releases are 
 | Model | Latest archived | Release |
 |---|---|---|
 | SP3000 | SP3000.USR.1533 | [20261206](../../releases/tag/20261206) |
-| SP3000T | - | - |
-| SP3000M | - | - |
-| SP4000 | - | - |
-| SE300 | - | - |
-| KANN_ULTRA | - | - |
-| PD10 | - | - |
-| PS10 | - | - |
+| SP3000T | SP3000T.USR.1263 | [20261206-2](../../releases/tag/20261206-2) |
+| SP3000M | SP3000M.USR.1312 | [20261206-2](../../releases/tag/20261206-2) |
+| SP4000 | SP4000.USR.1063 | [20261206-2](../../releases/tag/20261206-2) |
+| SP4000T | SP4000T.USR.1103 | [20261206-2](../../releases/tag/20261206-2) |
+| SE300 | SE300.USR.1260 | [20261206-2](../../releases/tag/20261206-2) |
+| KANN_ULTRA | KANN_ULTRA.USR.1510 | [20261206-2](../../releases/tag/20261206-2) |
+| PD5 | PD5.USR.1005 | [20261206-2](../../releases/tag/20261206-2) |
+| PD10 | PD10.USR.1031 | [20261206-2](../../releases/tag/20261206-2) |
+| PD20 | PD20.USR.1022 | [20261206-2](../../releases/tag/20261206-2) |
+| PS10 | PS10.USR.0820 | [20261206-2](../../releases/tag/20261206-2) |
 <!-- table:end -->
 
 Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000 / SP4000T, SE300,
