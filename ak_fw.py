@@ -447,7 +447,7 @@ def cmd_publish(model, files, state_path, project, dry_run):
         print("nothing to publish" if not ready else "dry run, nothing uploaded")
         return
     for zipp, name, row in ready:
-        tag = ensure_release(model, row["build"], st["archive"].get(model))
+        tag = ensure_release(model, row["build"], st["archive"].get(model), latest=False)
         up = os.path.join(work, name)
         if os.path.abspath(zipp) != os.path.abspath(up):
             import shutil
@@ -470,11 +470,12 @@ def release_title(model, build, archive=None):
     return f"{model.upper().replace('_', ' ')} {pretty_build(build)} ({build})"
 
 
-def ensure_release(model, build, archive=None):
+def ensure_release(model, build, archive=None, latest=True):
     """One release per model and version: tag sp3000-1.53, title "SP3000 1.53 (1533)"."""
     tag = release_tag(model, build, archive)
     if gh("release", "view", tag, capture=True).returncode != 0:
-        gh("release", "create", tag, "--title", release_title(model, build, archive), "--notes", "uploading ...")
+        gh("release", "create", tag, "--title", release_title(model, build, archive), "--notes", "uploading ...",
+           f"--latest={'true' if latest else 'false'}")
     return tag
 
 
