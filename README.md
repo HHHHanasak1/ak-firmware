@@ -13,6 +13,16 @@ model, so every new build is published here as soon as it appears; releases are 
 ## Models / 型号
 
 <!-- table:start -->
+| Model | Latest archived | Release |
+|---|---|---|
+| SP3000 | SP3000.USR.1533 | [20261206](../../releases/tag/20261206) |
+| SP3000T | - | - |
+| SP3000M | - | - |
+| SP4000 | - | - |
+| SE300 | - | - |
+| KANN_ULTRA | - | - |
+| PD10 | - | - |
+| PS10 | - | - |
 <!-- table:end -->
 
 Archived: the SP3000 generation and newer (SP3000 / SP3000T / SP3000M / SP4000, SE300, KANN ULTRA,

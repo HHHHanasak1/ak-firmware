@@ -1,0 +1,16 @@
+{
+  "last_check": "20261206",
+  "models": {
+    "sp3000": {
+      "asset": "SP3000_1.53_1533.zip",
+      "build": "1533",
+      "model": "sp3000",
+      "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1533:user/release-keys",
+      "project": "sp3000",
+      "release": "20261206",
+      "sha256": "c757773932b80d73b221c766f7ca9715f2eaea2a5d23db03018d4e1aa5f4bd82",
+      "size": 779646026,
+      "version": "SP3000.USR.1533"
+    }
+  }
+}
