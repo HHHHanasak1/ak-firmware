@@ -1,0 +1,5 @@
+work/
+*.hex
+*.zip
+*.part
+__pycache__/
