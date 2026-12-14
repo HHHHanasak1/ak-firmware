@@ -239,6 +239,19 @@
         "size": 872012027,
         "source": "server",
         "version": "SP4000.USR.1063"
+      },
+      "1071": {
+        "asset": "SP4000_1.07_1071.zip",
+        "build": "1071",
+        "cert": "a40da80a59d170ca",
+        "model": "sp4000",
+        "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1071:user/release-keys",
+        "project": "sp4000",
+        "release": "sp4000-1.07",
+        "sha256": "5f2f3ca92fde23970527f542124b1ad5ea7f7b73462fd66f9e681099369ac922",
+        "size": 872004148,
+        "source": "server",
+        "version": "SP4000.USR.1071"
       }
     },
     "sp4000t": {
@@ -254,6 +267,19 @@
         "size": 1494783813,
         "source": "server",
         "version": "SP4000T.USR.1103"
+      },
+      "1110": {
+        "asset": "SP4000T_1.11_1110.zip",
+        "build": "1110",
+        "cert": "a04460fecb4cc552",
+        "model": "sp4000t",
+        "post_build": "AstellnKern/vnd_aiot8395p6_64_ak/aiot8395p6_64_ak:15/AP3A.240905.015.A2/1110:user/release-keys",
+        "project": "sp4000t",
+        "release": "sp4000t-1.11",
+        "sha256": "75f54f14d369cc4b88f5eb2c7b91a261e5e50a0012aa3cfb5ee908f72337c2e3",
+        "size": 1494793216,
+        "source": "server",
+        "version": "SP4000T.USR.1110"
       }
     }
   },
@@ -377,30 +403,30 @@
       "version": "SP3000T.USR.1270"
     },
     "sp4000": {
-      "asset": "SP4000_1.06_1063.zip",
-      "build": "1063",
+      "asset": "SP4000_1.07_1071.zip",
+      "build": "1071",
       "cert": "a40da80a59d170ca",
       "model": "sp4000",
-      "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1063:user/release-keys",
+      "post_build": "AstellnKern/trinket/trinket:10/QKQ1.210910.001/1071:user/release-keys",
       "project": "sp4000",
-      "release": "sp4000-1.06",
-      "sha256": "037b0d59a3f5f2712199837180a31a254b9cd3170b350e186ecb5c23893f6d25",
-      "size": 872012027,
+      "release": "sp4000-1.07",
+      "sha256": "5f2f3ca92fde23970527f542124b1ad5ea7f7b73462fd66f9e681099369ac922",
+      "size": 872004148,
       "source": "server",
-      "version": "SP4000.USR.1063"
+      "version": "SP4000.USR.1071"
     },
     "sp4000t": {
-      "asset": "SP4000T_1.10_1103.zip",
-      "build": "1103",
+      "asset": "SP4000T_1.11_1110.zip",
+      "build": "1110",
       "cert": "a04460fecb4cc552",
       "model": "sp4000t",
-      "post_build": "AstellnKern/vnd_aiot8395p6_64_ak/aiot8395p6_64_ak:15/AP3A.240905.015.A2/1103:user/release-keys",
+      "post_build": "AstellnKern/vnd_aiot8395p6_64_ak/aiot8395p6_64_ak:15/AP3A.240905.015.A2/1110:user/release-keys",
       "project": "sp4000t",
-      "release": "sp4000t-1.10",
-      "sha256": "5cd7665a377aad2f97669d205a0f966553bfebf31f8cbfb1b66d6e2063efbc96",
-      "size": 1494783813,
+      "release": "sp4000t-1.11",
+      "sha256": "75f54f14d369cc4b88f5eb2c7b91a261e5e50a0012aa3cfb5ee908f72337c2e3",
+      "size": 1494793216,
       "source": "server",
-      "version": "SP4000T.USR.1103"
+      "version": "SP4000T.USR.1110"
     }
   }
 }
